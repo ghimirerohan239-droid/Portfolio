@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML - My ePortfolio</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+/* same global styles */
+html {scroll-behavior: smooth;}
+body {font-family:'Poppins',sans-serif;transition:background .5s,color .5s;
+  background:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"%3E%3Ccircle cx="50" cy="50" r="20" fill="rgba(0,0,0,0.05)" /%3E%3C/svg%3E');}
+header{background:linear-gradient(135deg,#6b48ff,#00ddeb);color:#fff;padding:100px 0;text-align:center;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.3);}
+header h1{animation:fadeInDown 1.2s ease-out;}
+@keyframes fadeInDown{0%{transform:translateY(-60px);opacity:0;}100%{transform:translateY(0);opacity:1;}}
+section{padding:100px 0;opacity:0;transform:translateY(50px);transition:all .8s ease-out;position:relative;}
+section.active{opacity:1;transform:translateY(0);}
+section:nth-child(even){background:linear-gradient(135deg,rgba(235,245,255,.8),rgba(220,240,255,.8));}
+section:nth-child(odd){background:linear-gradient(135deg,rgba(255,245,235,.8),rgba(255,230,200,.8));}
+.card{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);transition:transform .4s ease,box-shadow .4s ease;border-radius:15px;}
+.card:hover{transform:translateY(-15px) scale(1.02);box-shadow:0 15px 40px rgba(0,0,0,.25);}
+.card-img-top{height:250px;object-fit:cover;border-radius:15px 15px 0 0;transition:transform .3s ease;}
+.card:hover .card-img-top{transform:scale(1.05);}
+.btn-custom{background:linear-gradient(90deg,#6b48ff,#00ddeb);color:#fff;border:none;padding:10px 20px;border-radius:25px;transition:all .3s ease;}
+.btn-custom:hover{background:linear-gradient(90deg,#00ddeb,#6b48ff);transform:translateY(-2px);}
+footer{background:linear-gradient(135deg,#1e1e2f,#2c2c44);color:#fff;padding:40px 0;text-align:center;}
+.icon-large{font-size:2.5rem;margin-bottom:15px;color:#6b48ff;transition:transform .3s ease;}
+section:hover .icon-large{transform:rotate(360deg);}
+.floating-icon{position:absolute;font-size:4rem;color:rgba(255,255,255,.15);animation:float 5s infinite ease-in-out;}
+.floating-icon:nth-child(1){animation-delay:0s;}
+.floating-icon:nth-child(2){animation-delay:1s;}
+.floating-icon:nth-child(3){animation-delay:2s;}
+@keyframes float{0%{transform:translateY(0);}50%{transform:translateY(-30px);}100%{transform:translateY(0);}}
+body.dark-mode{background:#0a0a1a url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2220%22 fill=%22rgba(255,255,255,0.05)%22 /%3E%3C/svg%3E');color:#e0e0e0;}
+body.dark-mode section:nth-child(even){background:rgba(30,30,50,.9);}
+body.dark-mode section:nth-child(odd){background:rgba(50,50,70,.9);}
+body.dark-mode .card{background:rgba(60,60,80,.7);color:#e0e0e0;}
+body.dark-mode .btn-custom{background:linear-gradient(90deg,#6b48ff,#00ddeb);}
+body.dark-mode footer{background:linear-gradient(135deg,#0a0a1a,#1e1e2f);}
+pre{background:rgba(255,255,255,.1);padding:15px;border-radius:10px;overflow-x:auto;font-size:.9rem;}
+body.dark-mode pre{background:rgba(50,50,50,.8);}
+.progress-bar{transition:width 1.5s ease-in-out;}
+#backToTop{position:fixed;bottom:30px;right:30px;z-index:1000;background:#6b48ff;color:#fff;border:none;border-radius:50%;width:50px;height:50px;font-size:1.5rem;display:none;cursor:pointer;}
+.social-icon{font-size:2rem;transition:transform .3s ease,color .3s ease;}
+.social-icon:hover{transform:scale(1.3) rotate(10deg);}
+.social-icon.facebook{color:#1877F2;}
+.social-icon.instagram{color:#E4405F;}
+.social-icon.whatsapp{color:#25D366;}
+.social-icon.youtube{color:#FF0000;}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background: linear-gradient(90deg,#1e1e2f,#2c2c44);">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">My ePortfolio</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack <i class="bi bi-stack"></i></a></li>
+        <li class="nav-item"><a class="nav-link active" href="html.html">HTML <i class="bi bi-code-slash"></i></a></li>
+        <li class="nav-item"><a class="nav-link" href="css.html">CSS <i class="bi bi-paint-bucket"></i></a></li>
+        <li class="nav-item"><a class="nav-link" href="bs.html">Bootstrap <i class="bi bi-layout-text-window-reverse"></i></a></li>
+        <li class="nav-item"><a class="nav-link" href="js.html">JavaScript <i class="bi bi-lightning-charge"></i></a></li>
+        <li class="nav-item ms-2"><button class="btn btn-custom" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button></li>
+        <li class="nav-item ms-2"><button class="btn btn-custom" data-bs-toggle="modal" data-bs-target="#registerModal">Register</button></li>
+        <li class="nav-item ms-3"><button id="themeToggle" class="btn btn-sm btn-custom" aria-label="Toggle dark mode">🌙</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Login Modal -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title">Login</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <form>
+        <div class="mb-3"><label>Email</label><input type="email" class="form-control" placeholder="Enter email"></div>
+        <div class="mb-3"><label>Password</label><input type="password" class="form-control" placeholder="Enter password"></div>
+        <button type="submit" class="btn btn-custom w-100">Login</button>
+      </form>
+    </div>
+  </div></div>
+</div>
+
+<!-- Register Modal -->
+<div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title">Register</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <form>
+        <div class="mb-3"><label>Username</label><input type="text" class="form-control" placeholder="Choose username"></div>
+        <div class="mb-3"><label>Email</label><input type="email" class="form-control" placeholder="Enter email"></div>
+        <div class="mb-3"><label>Password</label><input type="password" class="form-control" placeholder="Enter password"></div>
+        <button type="submit" class="btn btn-custom w-100">Register</button>
+      </form>
+    </div>
+  </div></div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="container">
+    <h1>HTML</h1>
+    <p class="lead">Structure and semantics of the web</p>
+  </div>
+  <i class="bi bi-code floating-icon" style="top:15%; left:5%;"></i>
+  <i class="bi bi-lightning-charge floating-icon" style="top:35%; right:10%;"></i>
+  <i class="bi bi-stack floating-icon" style="top:55%; left:20%;"></i>
+</header>
+
+<!-- HTML Section -->
+<section id="html"> 
+  <div class="container text-center">
+    <i class="bi bi-code-slash icon-large"></i>
+    <h2 class="mb-4">HTML</h2>
+    <div class="row justify-content-center">
+      <div class="col-md-10">
+        <div class="card shadow">
+          <p><strong>Definition:</strong> HTML (HyperText Markup Language) is the standard language used to create and structure content on the web. It defines the meaning and structure of web elements such as headings, paragraphs, images, links, forms, and more.</p>
+        </div>
+
+        <div class="card shadow mt-3">
+          <div class="card-body">
+            <h5 class="card-title">HTML Elements</h5>
+            <p class="card-text">HTML consists of various elements, each serving a specific purpose:</p>
+            <ul class="text-start">
+              <li><code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>: Headings</li>
+              <li><code>&lt;p&gt;</code>: Paragraphs</li>
+              <li><code>&lt;a&gt;</code>: Links</li>
+              <li><code>&lt;img&gt;</code>: Images</li>
+              <li><code>&lt;form&gt;</code>: Forms</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card shadow mt-3">
+          <div class="card-body"></div>
+          <p>Semantic elements give meaning to content. The section you’re reading is wrapped in an <code>&lt;article&gt;</code>.</p>
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop" class="figure-img img-fluid rounded" alt="Developers collaborating around laptops" />
+          <figcaption class="figure-caption">An image with descriptive alt text supports accessibility.</figcaption>
+          <div class="card-body">
+            <!-- Contact Form -->
+            <form id="contact" class="row g-3" aria-describedby="contactHelp">
+              <div class="col-md-6">
+                <label for="contactName" class="form-label">Name</label>
+                <input type="text" id="contactName" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label for="contactEmail" class="form-label">Email</label>
+                <input type="email" id="contactEmail" class="form-control" required>
+              </div>
+              <div class="col-12">
+                <label for="contactMsg" class="form-label">Message 
+                  <span class="small text-muted">(<span id="charCount">0</span>/200)</span>
+                </label>
+                <textarea id="contactMsg" class="form-control" rows="3" maxlength="200" required></textarea>
+              </div>
+              <div class="col-12">
+                <button class="btn btn-primary" type="submit">Send</button>
+                <small id="contactHelp" class="text-muted ms-2">
+                  Required fields are validated (HTML + JS).
+                </small>
+              </div>
+            </form>
+            <div id="contactAlert" class="alert alert-success mt-3 d-none" role="alert" aria-live="polite">
+              Thanks! Your message passed validation (demo).
+            </div>
+            <!-- End Contact Form -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2025 My Full Stack ePortfolio | ghimirerohan@gmail.com</p>
+  <div class="d-flex justify-content-center gap-4 mt-3">
+    <a href="https://facebook.com" target="_blank" class="social-icon facebook"><i class="bi bi-facebook"></i></a>
+    <a href="https://instagram.com" target="_blank" class="social-icon instagram"><i class="bi bi-instagram"></i></a>
+    <a href="https://wa.me/" target="_blank" class="social-icon whatsapp"><i class="bi bi-whatsapp"></i></a>
+    <a href="https://youtube.com" target="_blank" class="social-icon youtube"><i class="bi bi-youtube"></i></a>
+  </div>
+</footer>
+
+<button id="backToTop" title="Back to Top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Optional guards
+const demoBtn=document.getElementById('demoBtn');
+if(demoBtn){demoBtn.addEventListener('click',function(){const t=document.getElementById('demoText');if(!t)return;t.style.opacity='0';setTimeout(()=>{t.innerText="Button clicked! JavaScript works!";t.style.opacity='1';},300);});}
+function greetUser(){const n=document.getElementById('nameInput'),g=document.getElementById('greetText');if(!n||!g)return;g.innerText=n.value?`Hello, ${n.value}! Welcome!`:"Please enter your name."}
+
+// Section animation
+const sections=document.querySelectorAll('section');
+const observer=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('active');});},{threshold:0.3});
+sections.forEach(s=>observer.observe(s));
+
+// Dark mode
+const themeToggle=document.getElementById('themeToggle');
+if(themeToggle){themeToggle.addEventListener('click',()=>{document.body.classList.toggle('dark-mode');themeToggle.textContent=document.body.classList.contains('dark-mode')?'☀':'🌙';});}
+
+// Back to top
+const backToTop=document.getElementById('backToTop');
+window.addEventListener('scroll',()=>{backToTop.style.display=window.scrollY>200?'block':'none';});
+backToTop.addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'});});
+</script>
+</body>
+</html>
